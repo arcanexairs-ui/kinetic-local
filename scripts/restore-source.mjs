@@ -11,8 +11,8 @@ const parts = readdirSync(sourceDir)
   .filter((name) => /^part-\d{2}\.b64$/.test(name))
   .sort();
 
-if (parts.length !== 9) {
-  throw new Error(`Expected 9 source segments; found ${parts.length}.`);
+if (parts.length !== 12) {
+  throw new Error(`Expected 12 source segments; found ${parts.length}.`);
 }
 
 const encoded = parts.map((name) => readFileSync(path.join(sourceDir, name), "utf8").trim()).join("");
