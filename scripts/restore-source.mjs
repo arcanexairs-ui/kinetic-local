@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = path.join(root, ".source");
 const parts = readdirSync(sourceDir)
-  .filter((name) => /^part-\d{2}\.b64$/.test(name))
+  .filter((name) => /^part-\d{2}[a-d]?\.b64$/.test(name))
   .sort();
 
 if (parts.length !== 12) {
