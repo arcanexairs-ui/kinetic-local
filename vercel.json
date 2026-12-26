@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "node scripts/restore-source.mjs && npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": false
+}
