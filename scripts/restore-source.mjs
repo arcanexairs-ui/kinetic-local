@@ -42,3 +42,32 @@ try {
 }
 
 console.log(`Restored ${parts.length} verified source segments into ${root}`);
+
+// Apply the requested public-facing brand rename to website source files after
+// restoring the verified source snapshot. Repository/project identifiers and URLs
+// are intentionally untouched.
+const websiteTextExtensions = new Set([".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".scss", ".svg", ".json", ".webmanifest", ".xml"]);
+const excludedDirectories = new Set([".git", ".source", "node_modules", "dist", "coverage", "docs", "tests", "__tests__"]);
+let renamedOccurrences = 0;
+
+function renameWebsiteBrand(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!excludedDirectories.has(entry.name)) {
+        renameWebsiteBrand(path.join(directory, entry.name));
+      }
+      continue;
+    }
+    if (!entry.isFile() || !websiteTextExtensions.has(path.extname(entry.name).toLowerCase())) continue;
+    const filePath = path.join(directory, entry.name);
+    const source = readFileSync(filePath, "utf8");
+    const updated = source.replace(/kinetic local/gi, (match) => {
+      renamedOccurrences += 1;
+      return "OurTown";
+    });
+    if (updated !== source) writeFileSync(filePath, updated, "utf8");
+  }
+}
+
+renameWebsiteBrand(root);
+console.log(`Applied OurTown website branding to ${renamedOccurrences} text occurrence(s).`);
