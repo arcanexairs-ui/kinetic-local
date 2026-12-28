@@ -71,3 +71,47 @@ function renameWebsiteBrand(directory) {
 
 renameWebsiteBrand(root);
 console.log(`Applied OurTown website branding to ${renamedOccurrences} text occurrence(s).`);
+
+// OURTOWN_CINEMATIC_OVERLAY_V1 — reapply the additive presentation layer after
+// every source-archive extraction, because the archive is the canonical app source.
+const packageStaticPath = path.join(root, "scripts", "package-static.mjs");
+let packageStatic = readFileSync(packageStaticPath, "utf8");
+const packageMarker = "/* OURTOWN_CINEMATIC_OVERLAY_V1 */";
+if (!packageStatic.includes(packageMarker)) {
+  const packageAnchor = "let html = read('index.html');";
+  const outputAnchor = "fs.writeFileSync(path.join(dist,'index.html'),bootstrap);";
+  if (!packageStatic.includes(packageAnchor) || !packageStatic.includes(outputAnchor)) {
+    throw new Error("Could not locate the expected static-packager anchors; refusing to patch an unknown build script.");
+  }
+  packageStatic = packageStatic.replace(packageAnchor, packageAnchor + `
+/* OURTOWN_CINEMATIC_OVERLAY_V1 */
+const landingHtml = read('website/landing.html');
+const overlayCss = read('website/ourtown-effects.css');
+const overlayJs = read('website/ourtown-effects.js');
+html = html.replace('</head>', '<style id="ourtown-effects">' + overlayCss + '</style></head>');
+html = html.replace('</body>', '<script id="ourtown-effects-script">' + overlayJs + '</script></body>');
+`);
+  packageStatic = packageStatic.replace(outputAnchor, `
+fs.writeFileSync(path.join(dist,'app.html'), bootstrap.replace(/KINETIC LOCAL/g, 'OurTown'));
+fs.writeFileSync(path.join(dist,'index.html'), landingHtml);
+const websiteAssets = path.join(root,'website','public');
+if (fs.existsSync(websiteAssets)) {
+  for (const item of fs.readdirSync(websiteAssets)) {
+    fs.cpSync(path.join(websiteAssets,item), path.join(dist,item), { recursive: true });
+  }
+}
+`);
+  writeFileSync(packageStaticPath, packageStatic, "utf8");
+  console.log("Applied OurTown landing-page, 3D interaction and soundtrack overlay to the static packager.");
+}
+
+// Keep the repository's built-in local server aligned with the deployed routes.
+const serverPath = path.join(root, "server.mjs");
+let server = readFileSync(serverPath, "utf8");
+const serverAnchor = "const requested = raw === '/' ? '/index.html' : raw;";
+const serverReplacement = "const requested = raw === '/' ? '/website/landing.html' : raw === '/app.html' ? '/index.html' : (raw.startsWith('/media/') || raw.startsWith('/audio/')) ? '/website/public' + raw : raw;";
+if (server.includes(serverAnchor)) {
+  server = server.replace(serverAnchor, serverReplacement);
+  writeFileSync(serverPath, server, "utf8");
+}
+console.log("OurTown landing routes and asset paths are ready.");

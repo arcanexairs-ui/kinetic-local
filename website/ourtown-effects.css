@@ -1,0 +1,40 @@
+/* OurTown tactile 3D layer — progressive enhancement, no runtime dependency */
+#ourtown-music-dock{position:fixed;z-index:10020;right:20px;bottom:22px;font-family:inherit;color:#f6f3ed}
+#ourtown-music-dock *{box-sizing:border-box}
+#ourtown-music-dock .ot-music-toggle{width:48px;height:48px;border:1px solid rgba(255,211,180,.45);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,186,143,.24),rgba(116,88,151,.3));color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.24);backdrop-filter:blur(18px);transition:transform .25s ease,box-shadow .25s ease}
+#ourtown-music-dock .ot-music-toggle:hover{transform:translateY(-3px) rotate(-7deg);box-shadow:0 0 0 1px rgba(255,170,137,.22),0 14px 42px rgba(255,122,105,.2)}
+#ourtown-music-dock .ot-music-panel{position:absolute;right:0;bottom:60px;width:min(292px,calc(100vw - 32px));padding:17px;border:1px solid rgba(255,213,185,.2);border-radius:20px;background:linear-gradient(145deg,rgba(21,27,37,.95),rgba(12,16,25,.94));box-shadow:0 22px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.11);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.97);transform-origin:bottom right;transition:opacity .22s ease,transform .25s ease,visibility .22s}
+#ourtown-music-dock.is-open .ot-music-panel{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+#ourtown-music-dock .ot-music-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+#ourtown-music-dock .ot-music-heading strong{font:700 13px/1.3 Manrope,"DM Sans",sans-serif;letter-spacing:-.02em}
+#ourtown-music-dock .ot-music-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#ffb999}
+#ourtown-music-dock .ot-music-status{font-size:11px;line-height:1.45;color:#aeb6c2;margin:5px 0 15px}
+#ourtown-music-dock .ot-music-row{display:flex;align-items:center;gap:8px}
+#ourtown-music-dock button.ot-music-control{border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);color:#f5eee8;padding:9px 11px;font-size:11px;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+#ourtown-music-dock button.ot-music-control:hover:not(:disabled){background:rgba(255,169,132,.15);border-color:rgba(255,190,154,.4);transform:translateY(-1px)}
+#ourtown-music-dock button:disabled{opacity:.38;cursor:not-allowed}
+#ourtown-music-dock .ot-play{flex:1;background:linear-gradient(115deg,rgba(255,173,135,.24),rgba(161,131,203,.18))!important}
+#ourtown-music-dock .ot-volume{display:grid;grid-template-columns:26px 1fr 26px 42px;align-items:center;gap:7px;margin-top:13px}
+#ourtown-music-dock input[type=range]{width:100%;accent-color:#ffad8d;cursor:pointer}
+#ourtown-music-dock .ot-volume-value{font-size:10px;color:#cbd0d7;text-align:right;font-variant-numeric:tabular-nums}
+#ourtown-music-dock .ot-volume button{padding:5px!important;width:26px;height:26px}
+#ourtown-music-dock .ot-music-hint{font-size:9px;color:#778291;margin-top:12px;line-height:1.5}
+.ot-3d-target{--ot-rx:0deg;--ot-ry:0deg;--ot-px:50%;--ot-py:50%;position:relative;transform-style:preserve-3d;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,filter .24s ease}
+.ot-3d-target:before,.ot-3d-target:after{pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+  .ot-3d-target:hover{transform:perspective(1050px) rotateX(var(--ot-rx)) rotateY(var(--ot-ry)) translateZ(3px);box-shadow:0 0 0 1px rgba(255,192,158,.16),1px 0 0 rgba(255,92,126,.14),-1px 0 0 rgba(102,188,255,.14),0 18px 38px rgba(0,0,0,.2),inset 0 0 26px rgba(255,175,143,.035)}
+  .ot-3d-target:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;opacity:0;background:radial-gradient(260px circle at var(--ot-px) var(--ot-py),rgba(255,224,190,.18),rgba(175,145,255,.08) 38%,transparent 72%);mix-blend-mode:screen;transition:opacity .25s ease}
+  .ot-3d-target:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.11) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(255,190,149,.11) 0 1px,transparent 1px 5px);mask-image:radial-gradient(circle at var(--ot-px) var(--ot-py),#000 0,rgba(0,0,0,.42) 28%,transparent 52%);mix-blend-mode:screen;transition:opacity .2s ease}
+  .ot-3d-target:hover:before{opacity:1}
+  .ot-3d-target:hover:after{opacity:.42}
+  .ot-3d-target:hover :is(h1,h2,h3,h4,.title,.label){text-shadow:-.7px 0 rgba(255,75,118,.35),.7px 0 rgba(90,189,255,.34),0 0 16px rgba(255,197,160,.13)}
+  .ot-3d-target:is(.metric,[class*=card],[class*=panel]):hover{filter:drop-shadow(0 12px 22px rgba(10,12,18,.16))}
+}
+.ot-3d-target.ot-compress{animation:ot-jelly .32s cubic-bezier(.18,.85,.2,1)}
+@keyframes ot-jelly{0%{transform:scale(1)}30%{transform:perspective(900px) scale(.975,.955) rotateX(2deg)}65%{transform:perspective(900px) scale(1.012,.99) rotateX(-1deg)}100%{transform:scale(1)}}
+.ot-shard{position:fixed;z-index:10030;width:9px;height:11px;pointer-events:none;background:linear-gradient(135deg,#ffe0b9,#ff8e86 50%,#a98de0);clip-path:polygon(50% 0,100% 30%,75% 100%,0 68%);box-shadow:0 0 14px rgba(255,155,127,.45);animation:ot-shard-drift .64s cubic-bezier(.12,.66,.2,1) forwards}
+@keyframes ot-shard-drift{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.45)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--ot-dx),var(--ot-dy)) rotate(var(--ot-spin)) scale(.08)}}
+.ot-unfold-in{transform-origin:50% 0;animation:ot-unfold-in .46s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ot-unfold-in{0%{opacity:0;transform:perspective(1100px) rotateX(-7deg) translateY(12px) scale(.99);filter:blur(3px)}100%{opacity:1;transform:perspective(1100px) rotateX(0) translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:600px){#ourtown-music-dock{right:14px;bottom:14px}#ourtown-music-dock .ot-music-toggle{width:44px;height:44px}.ot-3d-target{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.ot-3d-target,.ot-3d-target:before,.ot-3d-target:after,#ourtown-music-dock .ot-music-panel{transition:none!important}.ot-3d-target.ot-compress,.ot-shard,.ot-unfold-in{animation:none!important}}
