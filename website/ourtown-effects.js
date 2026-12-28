@@ -107,7 +107,8 @@
       </section>`;
     document.body.appendChild(dock);
 
-    const audio = new Audio("/audio/ourtown-background.mp3");
+    // Public GitHub raw-content CDN keeps audio independent of Vercel asset uploads.
+    const audio = new Audio("https://raw.githubusercontent.com/arcanexairs-ui/kinetic-local/main/website/public/audio/ourtown-background.mp3");
     audio.loop = true;
     audio.preload = "auto";
     audio.volume = 0.28;
