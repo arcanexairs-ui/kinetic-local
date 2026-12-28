@@ -91,7 +91,7 @@
       <button class="ot-music-toggle" type="button" aria-label="Open music controls" aria-expanded="false" title="OurTown soundtrack">♫</button>
       <section class="ot-music-panel" aria-label="Soundtrack settings">
         <div class="ot-music-heading"><strong>OurTown soundtrack</strong><span class="ot-music-kicker">AUDIO</span></div>
-        <p class="ot-music-status" aria-live="polite">Soundtrack file pending — your MP3 will be added here.</p>
+        <p class="ot-music-status" aria-live="polite">Preparing the OurTown soundtrack…</p>
         <div class="ot-music-row">
           <button class="ot-music-control ot-play" type="button" disabled>Play</button>
           <button class="ot-music-control ot-mute" type="button" disabled aria-label="Mute music">Mute</button>
@@ -99,9 +99,9 @@
         </div>
         <div class="ot-volume">
           <button class="ot-music-control ot-down" type="button" aria-label="Decrease volume">−</button>
-          <input class="ot-range" type="range" min="0" max="1" step=".01" value=".24" aria-label="Music volume">
+          <input class="ot-range" type="range" min="0" max="1" step=".01" value=".28" aria-label="Music volume">
           <button class="ot-music-control ot-up" type="button" aria-label="Increase volume">+</button>
-          <span class="ot-volume-value">24%</span>
+          <span class="ot-volume-value">28%</span>
         </div>
         <div class="ot-music-hint">Music plays only after you press Play. The landing-page video remains silent.</div>
       </section>`;
@@ -109,7 +109,8 @@
 
     const audio = new Audio("/audio/ourtown-background.mp3");
     audio.loop = true;
-    audio.preload = "metadata";
+    audio.preload = "auto";
+    audio.volume = 0.28;
     const toggle = dock.querySelector(".ot-music-toggle");
     const panel = dock.querySelector(".ot-music-panel");
     const play = dock.querySelector(".ot-play");
@@ -172,7 +173,7 @@
     });
     audio.addEventListener("error",() => {
       ready = false; play.disabled = true; mute.disabled = true;
-      status.textContent = "MP3 pending — add website/public/audio/ourtown-background.mp3 to enable playback.";
+      status.textContent = "Soundtrack unavailable. Please reload after the audio asset is published.";
       syncPlayback();
     });
     audio.addEventListener("play",syncPlayback);
