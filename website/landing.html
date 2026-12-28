@@ -160,7 +160,7 @@
           </button>
           <p class="final-footnote">Explore the local marketplace and the people who keep it moving.</p>
         </div>
-        <div class="video-pending" id="video-pending">Cinematic video slot · ready for your Flow export</div>
+        <div class="video-pending" id="video-pending">Loading cinematic sequence…</div>
         <div class="scroll-cue" id="scroll-cue"><span class="mouse" aria-hidden="true"></span><span>Scroll to move the story</span></div>
         <div class="story-number"><strong id="story-index">01</strong><span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span><span>04</span></div>
       </div>
@@ -211,6 +211,9 @@
       window.addEventListener("resize",schedulePaint,{passive:true});
       video.addEventListener("loadedmetadata",() => { videoReady = Number.isFinite(video.duration) && video.duration > 0; video.pause(); schedulePaint(); });
       video.addEventListener("loadeddata",() => { stage.classList.add("has-video"); video.pause(); });
+      video.addEventListener("error",() => {
+        document.getElementById("video-pending").textContent = "Cinematic sequence unavailable · preview mode";
+      });
       video.addEventListener("seeked",() => {
         video.pause();
         if (videoReady && Math.abs(desiredTime - video.currentTime) >= 1/48) {
