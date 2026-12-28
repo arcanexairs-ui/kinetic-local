@@ -125,8 +125,11 @@
     let muted = false;
 
     try {
-      const saved = Number(localStorage.getItem("ourtown-music-volume"));
-      if (Number.isFinite(saved) && saved >= 0 && saved <= 1) audio.volume = saved;
+      const savedValue = localStorage.getItem("ourtown-music-volume");
+      if (savedValue !== null) {
+        const saved = Number(savedValue);
+        if (Number.isFinite(saved) && saved >= 0 && saved <= 1) audio.volume = saved;
+      }
     } catch {}
     range.value = String(audio.volume);
     value.textContent = Math.round(audio.volume*100) + "%";
