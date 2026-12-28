@@ -217,11 +217,12 @@
           video.currentTime = desiredTime;
         }
       });
-      fetch("/media/ourtown-scroll-video.mp4",{method:"HEAD",cache:"no-store"}).then(response => {
-        if (!response.ok || prefersReduced) return;
-        video.src = "/media/ourtown-scroll-video.mp4";
+      // Host the large media directly from the public GitHub raw-content CDN.
+      // This avoids relying on Vercel's binary upload pipeline for MP4 delivery.
+      if (!prefersReduced) {
+        video.src = "https://raw.githubusercontent.com/arcanexairs-ui/kinetic-local/main/website/public/media/ourtown-scroll-video.mp4";
         video.load();
-      }).catch(() => {});
+      }
       const particleField = document.getElementById("portal-particles");
       for (let i=0;i<34;i++) {
         const dot = document.createElement("i");
